@@ -16,11 +16,46 @@ public class ModEntry
     public long SourceStamp { get; set; }
 }
 
-/// <summary>Réglages de l'application, enregistrés dans %AppData%\DayZServerManager.</summary>
+/// <summary>Réglages de l'application, enregistrés dans %AppData%\Lunarkade Server Manager.</summary>
 public class AppSettings
 {
-    public static readonly string DataFolder = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "DayZServerManager");
+    public static readonly string DataFolder = PrepareDataFolder(
+        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData));
+
+    /// <summary>
+    /// Les versions d'avant le changement de nom rangeaient les réglages dans %AppData%\DayZServerManager.
+    /// Au premier lancement, ce dossier est recopié dans le nouveau ; l'ancien est gardé par sécurité.
+    /// </summary>
+    public static string PrepareDataFolder(string appData)
+    {
+        var folder = Path.Combine(appData, "Lunarkade Server Manager");
+        var legacy = Path.Combine(appData, "DayZServerManager");
+        if (Directory.Exists(folder) || !Directory.Exists(legacy)) return folder;
+
+        var temp = folder + ".copie";
+        try
+        {
+            if (Directory.Exists(temp)) Directory.Delete(temp, true);
+            CopyFolder(legacy, temp);
+            Directory.Move(temp, folder);
+            return folder;
+        }
+        catch
+        {
+            // Copie impossible : on continue avec l'ancien dossier pour ne rien perdre.
+            try { if (Directory.Exists(temp)) Directory.Delete(temp, true); } catch { /* sans importance */ }
+            return legacy;
+        }
+    }
+
+    private static void CopyFolder(string source, string target)
+    {
+        Directory.CreateDirectory(target);
+        foreach (var file in Directory.GetFiles(source))
+            File.Copy(file, Path.Combine(target, Path.GetFileName(file)));
+        foreach (var dir in Directory.GetDirectories(source))
+            CopyFolder(dir, Path.Combine(target, Path.GetFileName(dir)));
+    }
 
     private static readonly string FilePath = Path.Combine(DataFolder, "settings.json");
 

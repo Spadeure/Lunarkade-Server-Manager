@@ -1,0 +1,82 @@
+name: Tests
+
+# Se lance sur les branches de travail (jamais sur main, qui publie les versions).
+on:
+  push:
+    branches-ignore: [ main ]
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: windows-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Installer .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Compiler l'application
+        run: >
+          dotnet publish src/DayZServerManager/DayZServerManager.csproj
+          -c Release -r win-x64 --self-contained true
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:EnableCompressionInSingleFile=true
+          -p:Version=1.0.999
+          -o publish
+
+      - name: Vérifier le fichier .exe
+        shell: pwsh
+        run: |
+          $exe = Get-Item publish/LunarkadeServerManager.exe
+          $info = $exe.VersionInfo
+          Write-Host "Fichier : $($exe.Name), $([math]::Round($exe.Length/1MB)) Mo"
+          Write-Host "Nom du produit : $($info.ProductName) / Description : $($info.FileDescription) / Société : $($info.CompanyName)"
+          if ($info.ProductName -ne "Lunarkade Server Manager") { throw "Nom du produit incorrect" }
+          if (Test-Path publish/DayZServerManager.exe) { throw "L'ancien nom ne doit plus être produit directement" }
+
+      - name: Préparer le code de l'ancienne version
+        shell: pwsh
+        run: |
+          $old = git show origin/main:src/DayZServerManager/Services/UpdateService.cs
+          $old = $old -replace 'namespace DayZServerManager.Services;', 'namespace OldVersion;'
+          $old = $old -replace 'public record ReleaseInfo', 'public record OldReleaseInfo'
+          $old = $old -replace '\bReleaseInfo\b', 'OldReleaseInfo' -replace 'OldOldReleaseInfo', 'OldReleaseInfo'
+          Set-Content tests/RenameTests/OldUpdateService.g.cs $old -Encoding utf8
+
+      - name: Mettre d'anciens réglages dans %AppData%
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:APPDATA "DayZServerManager"
+          New-Item -ItemType Directory -Force $dir | Out-Null
+          '{"ServerFolder":"C:\\ServeurTest"}' | Set-Content (Join-Path $dir "settings.json") -Encoding utf8
+          Remove-Item -Recurse -Force (Join-Path $env:APPDATA "Lunarkade Server Manager") -ErrorAction SilentlyContinue
+
+      - name: Tests du changement de nom
+        run: dotnet run --project tests/RenameTests -c Release
+
+      - name: Lancer la vraie application avec d'anciens réglages
+        shell: pwsh
+        run: |
+          $new = Join-Path $env:APPDATA "Lunarkade Server Manager"
+          Remove-Item -Recurse -Force $new -ErrorAction SilentlyContinue
+          schtasks /Create /TN "Stryxhost Manager" /TR notepad.exe /SC ONLOGON /RL HIGHEST /F | Out-Null
+          $p = Start-Process publish/LunarkadeServerManager.exe -PassThru
+          Start-Sleep -Seconds 20
+          $alive = -not $p.HasExited
+          Write-Host "Application toujours ouverte après 20 s : $alive"
+          if ($alive) { Stop-Process -Id $p.Id -Force }
+          $ok = Test-Path (Join-Path $new "settings.json")
+          Write-Host "Réglages repris dans le nouveau dossier : $ok"
+          schtasks /Query /TN "Lunarkade Server Manager" 2>$null | Out-Null; $newTask = ($LASTEXITCODE -eq 0)
+          schtasks /Query /TN "Stryxhost Manager" 2>$null | Out-Null; $oldTask = ($LASTEXITCODE -eq 0)
+          Write-Host "Tâche au nouveau nom : $newTask / ancienne tâche encore là : $oldTask"
+          $log = Join-Path $new "erreurs.log"
+          if (Test-Path $log) { Write-Host "Journal d'erreurs :"; Get-Content $log }
+          if (-not ($alive -and $ok -and $newTask -and -not $oldTask)) { throw "Le passage à la nouvelle version a échoué" }
+          Write-Host "PASSAGE À LA NOUVELLE VERSION OK"

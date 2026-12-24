@@ -57,7 +57,7 @@
                 <StackPanel>
                     <TextBlock Text="DÉMARRAGE" Style="{StaticResource SectionTitle}" />
                     <CheckBox x:Name="StartWithWindowsToggle" Style="{StaticResource ToggleSwitch}" Margin="0,18,0,0"
-                              Content="Lancer Stryxhost Manager à l'ouverture de Windows (réduit près de l'horloge)"
+                              Content="Lancer Lunarkade Server Manager à l'ouverture de Windows (réduit près de l'horloge)"
                               Click="StartWithWindows_Click" />
                     <TextBlock Style="{StaticResource MutedText}" Margin="0,12,0,0"
                                Text="Avec « Démarrer le serveur automatiquement » (rubrique Lancement), ton serveur redémarre tout seul même après un redémarrage du PC." />

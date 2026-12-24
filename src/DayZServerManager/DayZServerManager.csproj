@@ -7,15 +7,15 @@
     <UseWindowsForms>true</UseWindowsForms>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <AssemblyName>DayZServerManager</AssemblyName>
+    <AssemblyName>LunarkadeServerManager</AssemblyName>
     <RootNamespace>DayZServerManager</RootNamespace>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Version>1.0.0</Version>
-    <Product>Stryxhost Manager</Product>
-    <AssemblyTitle>Stryxhost Manager</AssemblyTitle>
-    <Description>Stryxhost Manager - le gestionnaire de serveurs DayZ</Description>
-    <Company>Spadeure</Company>
+    <Product>Lunarkade Server Manager</Product>
+    <AssemblyTitle>Lunarkade Server Manager</AssemblyTitle>
+    <Description>Lunarkade Server Manager - le gestionnaire de serveurs DayZ, par le studio Lunarkade</Description>
+    <Company>Lunarkade</Company>
     <Authors>Spadeure</Authors>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
   </PropertyGroup>

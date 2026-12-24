@@ -12,15 +12,19 @@ public record ReleaseInfo(Version Version, string Notes, DateTime Published, str
 /// <summary>Vérifie les nouvelles versions sur GitHub et met l'application à jour.</summary>
 public static class UpdateService
 {
-    private const string ReleasesUrl = "https://api.github.com/repos/Spadeure/Stryxhost-Manager/releases?per_page=50";
-    private const string AssetName = "DayZServerManager.exe";
+    // Les versions d'avant le changement de nom cherchent encore l'ancienne adresse du dépôt
+    // (GitHub les redirige) et le fichier « DayZServerManager.exe » : chaque version publie donc
+    // aussi une copie sous cet ancien nom, pour qu'elles puissent toujours se mettre à jour.
+    private const string ReleasesUrl = "https://api.github.com/repos/Spadeure/Lunarkade-Server-Manager/releases?per_page=50";
+    public const string AssetName = "LunarkadeServerManager.exe";
+    public const string LegacyAssetName = "DayZServerManager.exe";
 
     private static readonly HttpClient Http = CreateClient();
 
     private static HttpClient CreateClient()
     {
         var client = new HttpClient { Timeout = TimeSpan.FromMinutes(15) };
-        client.DefaultRequestHeaders.UserAgent.ParseAdd("DayZServerManager");
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("LunarkadeServerManager");
         return client;
     }
 
@@ -39,8 +43,13 @@ public static class UpdateService
         using var response = await Http.GetAsync(ReleasesUrl, ct);
         if (response.StatusCode == HttpStatusCode.NotFound) return new List<ReleaseInfo>();
         response.EnsureSuccessStatusCode();
+        return ParseReleases(await response.Content.ReadAsStringAsync(ct));
+    }
 
-        using var doc = JsonDocument.Parse(await response.Content.ReadAsStringAsync(ct));
+    /// <summary>Lit la liste des versions renvoyée par GitHub.</summary>
+    public static List<ReleaseInfo> ParseReleases(string json)
+    {
+        using var doc = JsonDocument.Parse(json);
         var releases = new List<ReleaseInfo>();
         foreach (var element in doc.RootElement.EnumerateArray())
         {
@@ -64,16 +73,21 @@ public static class UpdateService
             ? d.ToLocalTime()
             : DateTime.Now;
 
+        // Le nouveau nom de fichier en priorité, sinon l'ancien (versions publiées avant le changement de nom).
         string url = "";
         long size = 0;
+        bool exact = false;
         if (root.TryGetProperty("assets", out var assets))
         {
             foreach (var asset in assets.EnumerateArray())
             {
-                if (!string.Equals(asset.GetProperty("name").GetString(), AssetName, StringComparison.OrdinalIgnoreCase))
-                    continue;
+                var name = asset.GetProperty("name").GetString();
+                bool isNew = string.Equals(name, AssetName, StringComparison.OrdinalIgnoreCase);
+                bool isOld = string.Equals(name, LegacyAssetName, StringComparison.OrdinalIgnoreCase);
+                if (!isNew && !(isOld && !exact)) continue;
                 url = asset.GetProperty("browser_download_url").GetString() ?? "";
                 size = asset.GetProperty("size").GetInt64();
+                exact = isNew;
             }
         }
         return new ReleaseInfo(version, notes, published, url, size);

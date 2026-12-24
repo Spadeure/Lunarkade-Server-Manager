@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="src/DayZServerManager/Assets/logo.png" alt="Stryxhost Manager" width="640">
+  <img src="src/DayZServerManager/Assets/logo.png" alt="Lunarkade Server Manager" width="640">
 </p>
 
-<p align="center"><b>Le gestionnaire de serveurs DayZ</b>, par Spadeure</p>
+<p align="center"><b>Le gestionnaire de serveurs DayZ</b>, par le studio Lunarkade</p>
 
 Application Windows pour installer, configurer et gérer un serveur DayZ en quelques clics, sans toucher à un seul fichier.
 
@@ -27,6 +27,6 @@ Rendez-vous dans l'onglet **Releases** et téléchargez la dernière version.
 
 ## Mentions
 
-DayZ est une marque de Bohemia Interactive. Stryxhost Manager est un outil indépendant, non affilié à Bohemia Interactive.
+DayZ est une marque de Bohemia Interactive. Lunarkade Server Manager est un outil indépendant, non affilié à Bohemia Interactive.
 
 Police Orbitron : Matt McInerney, licence SIL Open Font License (voir `src/DayZServerManager/Fonts`).

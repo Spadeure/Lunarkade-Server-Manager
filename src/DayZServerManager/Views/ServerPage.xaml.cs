@@ -64,7 +64,7 @@ public partial class ServerPage : UserControl
         };
         _clock.Start();
 
-        Log("Bienvenue dans Stryxhost Manager, le gestionnaire de serveurs DayZ.");
+        Log("Bienvenue dans Lunarkade Server Manager, le gestionnaire de serveurs DayZ.");
         manager.AttachToRunning();
         UpdateStatus();
         UpdateResources();

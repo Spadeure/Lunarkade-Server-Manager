@@ -7,7 +7,7 @@ public sealed class TrayIcon : IDisposable
 
     public TrayIcon(Action open, Action exit)
     {
-        _icon = new System.Windows.Forms.NotifyIcon { Text = "Stryxhost Manager" };
+        _icon = new System.Windows.Forms.NotifyIcon { Text = "Lunarkade Server Manager" };
         try
         {
             var exe = Environment.ProcessPath;
@@ -19,7 +19,7 @@ public sealed class TrayIcon : IDisposable
         }
 
         var menu = new System.Windows.Forms.ContextMenuStrip();
-        menu.Items.Add("Ouvrir Stryxhost Manager", null, (_, _) => open());
+        menu.Items.Add("Ouvrir Lunarkade Server Manager", null, (_, _) => open());
         menu.Items.Add(new System.Windows.Forms.ToolStripSeparator());
         menu.Items.Add("Quitter", null, (_, _) => exit());
         _icon.ContextMenuStrip = menu;
