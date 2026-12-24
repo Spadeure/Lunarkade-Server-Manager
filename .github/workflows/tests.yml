@@ -80,3 +80,4 @@ jobs:
           if (Test-Path $log) { Write-Host "Journal d'erreurs :"; Get-Content $log }
           if (-not ($alive -and $ok -and $newTask -and -not $oldTask)) { throw "Le passage à la nouvelle version a échoué" }
           Write-Host "PASSAGE À LA NOUVELLE VERSION OK"
+          exit 0
