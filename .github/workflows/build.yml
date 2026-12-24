@@ -41,8 +41,8 @@ jobs:
       - name: Mettre l'exe à disposition
         uses: actions/upload-artifact@v4
         with:
-          name: DayZServerManager-${{ steps.version.outputs.value }}
-          path: publish/DayZServerManager.exe
+          name: LunarkadeServerManager-${{ steps.version.outputs.value }}
+          path: publish/LunarkadeServerManager.exe
 
       - name: Publier la nouvelle version
         shell: pwsh
@@ -52,4 +52,6 @@ jobs:
           $notes = "src/notes-de-version.md"
           if (-not (Test-Path $notes)) { Set-Content -Path $notes -Value "Mise à jour." -Encoding utf8 }
           $v = "${{ steps.version.outputs.value }}"
-          gh release create "v$v" publish/DayZServerManager.exe --title "Version $v" --notes-file $notes --latest
+          # Copie sous l'ancien nom : les versions d'avant le changement de nom cherchent ce fichier pour se mettre à jour.
+          Copy-Item publish/LunarkadeServerManager.exe publish/DayZServerManager.exe
+          gh release create "v$v" publish/LunarkadeServerManager.exe publish/DayZServerManager.exe --title "Lunarkade Server Manager $v" --notes-file $notes --latest

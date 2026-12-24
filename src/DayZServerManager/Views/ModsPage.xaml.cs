@@ -119,7 +119,7 @@ public partial class ModsPage : UserControl
                 var answer = MessageBox.Show(Window.GetWindow(this)!,
                     $"« {item.Title} » a besoin de ces mods pour fonctionner :\n\n• {string.Join("\n• ", names)}\n\n" +
                     "Les installer aussi (ils seront chargés avant lui) ?\n\nOui : tout installer   Non : installer seulement ce mod",
-                    "Stryxhost Manager", MessageBoxButton.YesNoCancel, MessageBoxImage.Question);
+                    "Lunarkade Server Manager", MessageBoxButton.YesNoCancel, MessageBoxImage.Question);
                 if (answer == MessageBoxResult.Cancel) return;
                 if (answer == MessageBoxResult.Yes) ids.InsertRange(0, missing);
             }
@@ -300,7 +300,7 @@ public partial class ModsPage : UserControl
     {
         if (_busy) return;
         var answer = MessageBox.Show(Window.GetWindow(this)!,
-            $"Supprimer le mod « {mod.Name} » du serveur ?\n\nSon dossier {mod.Folder} sera supprimé du serveur.", "Stryxhost Manager",
+            $"Supprimer le mod « {mod.Name} » du serveur ?\n\nSon dossier {mod.Folder} sera supprimé du serveur.", "Lunarkade Server Manager",
             MessageBoxButton.YesNo, MessageBoxImage.Question);
         if (answer != MessageBoxResult.Yes) return;
 

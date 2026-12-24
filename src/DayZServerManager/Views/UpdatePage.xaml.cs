@@ -280,7 +280,7 @@ public partial class UpdatePage : UserControl
             "L'application va télécharger cette version puis redémarrer. " +
             "Tes réglages et ton serveur ne sont pas touchés.\n\n" +
             "Tu pourras toujours remettre la dernière version plus tard avec « Mettre à jour ».",
-            "Stryxhost Manager", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            "Lunarkade Server Manager", MessageBoxButton.YesNo, MessageBoxImage.Question);
         if (answer != MessageBoxResult.Yes) return;
         await InstallAsync(release);
     }

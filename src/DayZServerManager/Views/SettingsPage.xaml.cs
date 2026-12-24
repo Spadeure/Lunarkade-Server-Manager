@@ -25,7 +25,7 @@ public partial class SettingsPage : UserControl
         bool app = section == "app";
         TitleText.Text = app ? "APPLICATION" : "LANCEMENT";
         SubtitleText.Text = app
-            ? "La langue de Stryxhost Manager, son lancement avec Windows et la zone de notification."
+            ? "La langue de Lunarkade Server Manager, son lancement avec Windows et la zone de notification."
             : "Redémarrages automatiques du serveur et ligne de commande de lancement.";
         RestartCard.Visibility = app ? Visibility.Collapsed : Visibility.Visible;
         LanguageCard.Visibility = app ? Visibility.Visible : Visibility.Collapsed;
@@ -62,7 +62,7 @@ public partial class SettingsPage : UserControl
             if (StartWithWindowsToggle.IsChecked == true)
             {
                 StartupService.Enable();
-                ShowStatus("Stryxhost Manager se lancera à l'ouverture de Windows, réduit près de l'horloge.", "CyanBrush");
+                ShowStatus("Lunarkade Server Manager se lancera à l'ouverture de Windows, réduit près de l'horloge.", "CyanBrush");
             }
             else
             {

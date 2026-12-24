@@ -223,7 +223,7 @@ public partial class ConfigPage : UserControl
         ShowDiscordStatus("Envoi du message de test…", "MutedBrush");
         try
         {
-            await DiscordNotifier.SendAsync(webhook, "✅ Test réussi", "Les alertes de Stryxhost Manager arriveront ici.", DiscordNotifier.Purple);
+            await DiscordNotifier.SendAsync(webhook, "✅ Test réussi", "Les alertes de Lunarkade Server Manager arriveront ici.", DiscordNotifier.Purple);
             ShowDiscordStatus("Message envoyé ! Regarde ton salon Discord.", "CyanBrush");
         }
         catch (Exception ex)

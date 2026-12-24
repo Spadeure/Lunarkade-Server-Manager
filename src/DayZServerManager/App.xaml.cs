@@ -17,6 +17,11 @@ public partial class App : Application
         StartMinimized = e.Args.Any(arg => arg.Equals("--minimized", StringComparison.OrdinalIgnoreCase));
         DispatcherUnhandledException += OnUnhandledError;
         UpdateService.CleanupOldVersion();
+        Task.Run(() =>
+        {
+            try { StartupService.MigrateLegacyTask(); }
+            catch { /* le lancement avec Windows pourra être réactivé dans les Paramètres */ }
+        });
 
         // Les champs numériques (style NumberBox) n'acceptent que des chiffres.
         EventManager.RegisterClassHandler(typeof(TextBox), UIElement.PreviewTextInputEvent,
@@ -43,7 +48,7 @@ public partial class App : Application
 
         MessageBox.Show(
             $"Une erreur est survenue :\n\n{e.Exception.Message}\n\nLe détail est enregistré dans :\n{logFile}",
-            "Stryxhost Manager", MessageBoxButton.OK, MessageBoxImage.Error);
+            "Lunarkade Server Manager", MessageBoxButton.OK, MessageBoxImage.Error);
         e.Handled = true;
     }
 }

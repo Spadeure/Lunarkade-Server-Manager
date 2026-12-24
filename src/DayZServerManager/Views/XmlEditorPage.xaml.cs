@@ -19,7 +19,7 @@ public partial class XmlEditorPage : UserControl
 {
     // Coloration XML aux couleurs de l'application.
     private const string HighlightingXml = """
-        <SyntaxDefinition name="XmlStryxhost" extensions=".xml" xmlns="http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008">
+        <SyntaxDefinition name="XmlLunarkade" extensions=".xml" xmlns="http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008">
           <Color name="Comment" foreground="#6E6A86" />
           <Color name="Declaration" foreground="#8A84A8" />
           <Color name="Tag" foreground="#CB52FF" />
@@ -254,7 +254,7 @@ public partial class XmlEditorPage : UserControl
             var answer = MessageBox.Show(Window.GetWindow(this)!,
                 $"Le fichier contient une erreur ligne {check.line} :\n{check.message}\n\n" +
                 "Le serveur risque de ne pas le lire correctement. Enregistrer quand même ?",
-                "Stryxhost Manager", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+                "Lunarkade Server Manager", MessageBoxButton.YesNo, MessageBoxImage.Warning);
             if (answer != MessageBoxResult.Yes) return;
         }
 
@@ -310,7 +310,7 @@ public partial class XmlEditorPage : UserControl
     private bool ConfirmDiscard() =>
         MessageBox.Show(Window.GetWindow(this)!,
             "Le fichier ouvert a des modifications non enregistrées. Les abandonner ?",
-            "Stryxhost Manager", MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes;
+            "Lunarkade Server Manager", MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes;
 
     private void ShowStatus(string message, string brushKey)
     {

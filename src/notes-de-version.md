@@ -1,4 +1,4 @@
-• Menu épuré : il ne garde que l'essentiel (Tableau de bord, Joueurs, Journaux, Sauvegardes, Mods, Loot, Économie, Éditeur XML).
-• Nouvel onglet ⚙ Paramètres en bas du menu, qui regroupe : Serveur (ex-Configuration), Lancement, Mises à jour (serveur DayZ et application), Pare-feu, Installation et Application.
-• Les options de mise à jour du serveur DayZ (stable / expérimentale, mises à jour automatiques) sont maintenant à côté de celles de l'appli.
-• Emplacement pour le choix de la langue (l'anglais arrivera plus tard).
+• Nouveau nom : Stryxhost Manager devient Lunarkade Server Manager, du nom du studio Lunarkade. Nouveau logo.
+• Rien à faire de ton côté : tes réglages, tes mods, tes sauvegardes et ton serveur sont repris automatiquement.
+• Si le lancement avec Windows était activé, il continue de fonctionner sous le nouveau nom.
+• Le fichier à télécharger s'appelle maintenant LunarkadeServerManager.exe. Si tu as déjà l'application, elle se met à jour toute seule comme d'habitude.

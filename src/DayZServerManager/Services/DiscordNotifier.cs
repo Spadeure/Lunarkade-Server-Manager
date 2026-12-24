@@ -28,7 +28,7 @@ public static class DiscordNotifier
     {
         var payload = new
         {
-            username = "Stryxhost Manager",
+            username = "Lunarkade Server Manager",
             embeds = new[]
             {
                 new
@@ -37,7 +37,7 @@ public static class DiscordNotifier
                     description = $"**{ServerName()}**\n{description}",
                     color,
                     timestamp = DateTime.UtcNow.ToString("o"),
-                    footer = new { text = "Stryxhost Manager" },
+                    footer = new { text = "Lunarkade Server Manager" },
                 },
             },
         };

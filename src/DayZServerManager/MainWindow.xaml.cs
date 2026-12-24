@@ -272,7 +272,7 @@ public partial class MainWindow : Window
         bool reallyClosing = _exitRequested || !AppSettings.Current.CloseToTray;
         if (reallyClosing && _xmlEditorPage.HasUnsavedChanges &&
             MessageBox.Show(this, "Un fichier ouvert dans l'éditeur XML n'est pas enregistré. Quitter quand même ?",
-                "Stryxhost Manager", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
+                "Lunarkade Server Manager", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
         {
             e.Cancel = true;
             _exitRequested = false;
@@ -282,7 +282,7 @@ public partial class MainWindow : Window
         }
         if (reallyClosing && _lootPage.HasUnsavedChanges &&
             MessageBox.Show(this, "Des modifications du loot ne sont pas enregistrées. Quitter quand même ?",
-                "Stryxhost Manager", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
+                "Lunarkade Server Manager", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
         {
             e.Cancel = true;
             _exitRequested = false;
@@ -295,7 +295,7 @@ public partial class MainWindow : Window
         Hide();
         if (_trayHintShown) return;
         _trayHintShown = true;
-        _tray.ShowBalloon("Stryxhost Manager",
+        _tray.ShowBalloon("Lunarkade Server Manager",
             "L'application continue de surveiller ton serveur ici. Clic droit sur l'icône pour la quitter.");
     }
 

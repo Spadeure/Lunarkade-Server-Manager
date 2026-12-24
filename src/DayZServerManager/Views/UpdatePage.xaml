@@ -10,7 +10,7 @@
 
         <StackPanel Grid.Row="0">
             <TextBlock Text="MISES À JOUR" Style="{StaticResource PageTitle}" />
-            <TextBlock Text="Le serveur DayZ et Stryxhost Manager." FontSize="14"
+            <TextBlock Text="Le serveur DayZ et Lunarkade Server Manager." FontSize="14"
                        Foreground="{StaticResource MutedBrush}" Margin="0,6,0,0" />
         </StackPanel>
 
@@ -46,7 +46,7 @@
             <!-- ===== Application ===== -->
             <Border Grid.Column="2" Style="{StaticResource Card}">
                 <StackPanel>
-                    <TextBlock Text="STRYXHOST MANAGER" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Text="LUNARKADE SERVER MANAGER" Style="{StaticResource SectionTitle}" />
                     <WrapPanel Margin="0,14,0,0">
                         <StackPanel Margin="0,0,32,0">
                             <TextBlock Text="INSTALLÉE" FontSize="11" FontWeight="SemiBold" Foreground="#7D7699" />

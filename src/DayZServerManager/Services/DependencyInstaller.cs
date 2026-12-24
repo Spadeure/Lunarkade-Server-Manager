@@ -13,9 +13,9 @@ public static class DependencyInstaller
 
     private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromMinutes(20) };
 
-    // Dossier de travail sans espaces (C:\ProgramData\DayZServerManager), plus sûr pour les installateurs.
+    // Dossier de travail sans espaces (C:\ProgramData\LunarkadeServerManager), plus sûr pour les installateurs.
     private static readonly string WorkFolder = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "DayZServerManager");
+        Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "LunarkadeServerManager");
 
     public static async Task InstallVcRedistAsync(Action<string> log, CancellationToken ct)
     {

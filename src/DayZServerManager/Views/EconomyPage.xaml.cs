@@ -330,10 +330,10 @@ public partial class EconomyPage : UserControl
     private MessageBoxResult AskRemove(string question) =>
         MessageBox.Show(Window.GetWindow(this)!,
             $"{question}\n\nOui : retirer ET supprimer les fichiers du disque\nNon : retirer seulement (les fichiers restent dans le dossier)",
-            "Stryxhost Manager", MessageBoxButton.YesNoCancel, MessageBoxImage.Question);
+            "Lunarkade Server Manager", MessageBoxButton.YesNoCancel, MessageBoxImage.Question);
 
     private bool Confirm(string message) =>
-        MessageBox.Show(Window.GetWindow(this)!, message, "Stryxhost Manager",
+        MessageBox.Show(Window.GetWindow(this)!, message, "Lunarkade Server Manager",
             MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
 
     private static void OpenFolder(string path)

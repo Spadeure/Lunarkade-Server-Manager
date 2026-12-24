@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Tests du changement de nom (reprise des réglages, tâche de démarrage, fichier de mise à jour).
+       Ils se lancent sur Windows, dans GitHub Actions (fichier .github/workflows/tests.yml). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="../../src/DayZServerManager/Services/AppSettings.cs" Link="App/AppSettings.cs" />
+    <Compile Include="../../src/DayZServerManager/Services/StartupService.cs" Link="App/StartupService.cs" />
+    <Compile Include="../../src/DayZServerManager/Services/UpdateService.cs" Link="App/UpdateService.cs" />
+  </ItemGroup>
+
+</Project>

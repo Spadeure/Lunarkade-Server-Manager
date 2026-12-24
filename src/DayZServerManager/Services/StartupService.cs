@@ -11,9 +11,20 @@ namespace DayZServerManager.Services;
 /// </summary>
 public static class StartupService
 {
-    private const string TaskName = "Stryxhost Manager";
+    private const string TaskName = "Lunarkade Server Manager";
+
+    // Nom de la tâche dans les versions d'avant le changement de nom.
+    private const string LegacyTaskName = "Stryxhost Manager";
 
     public static bool IsEnabled() => RunSchtasks($"/Query /TN \"{TaskName}\"") == 0;
+
+    /// <summary>Remplace la tâche de démarrage à l'ancien nom par une tâche au nouveau nom.</summary>
+    public static void MigrateLegacyTask()
+    {
+        if (RunSchtasks($"/Query /TN \"{LegacyTaskName}\"") != 0) return;
+        Enable();
+        RunSchtasks($"/Delete /TN \"{LegacyTaskName}\" /F");
+    }
 
     public static void Enable()
     {
@@ -22,7 +33,7 @@ public static class StartupService
         var xml = $"""
             <?xml version="1.0" encoding="UTF-16"?>
             <Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
-              <RegistrationInfo><Description>Lance Stryxhost Manager à l'ouverture de session.</Description></RegistrationInfo>
+              <RegistrationInfo><Description>Lance Lunarkade Server Manager à l'ouverture de session.</Description></RegistrationInfo>
               <Triggers><LogonTrigger><Enabled>true</Enabled><UserId>{user}</UserId></LogonTrigger></Triggers>
               <Principals>
                 <Principal id="Author">
@@ -47,7 +58,7 @@ public static class StartupService
             </Task>
             """;
 
-        var file = Path.Combine(Path.GetTempPath(), "stryxhost-startup.xml");
+        var file = Path.Combine(Path.GetTempPath(), "lunarkade-startup.xml");
         File.WriteAllText(file, xml, Encoding.Unicode);
         try
         {
